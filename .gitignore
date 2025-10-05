@@ -1,0 +1,66 @@
+# Logs
+logs/*.log
+logs/*.json
+*.log
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Cache files
+cache/
+*.cache
+
+# Backup files
+*.bak
+*.backup
+
+# Node modules (if using npm)
+node_modules/
+
+# Composer
+vendor/
+
+# Database backups
+*.sql.backup
+*.sql.bak
+
+# Uploads (if any)
+uploads/
+files/
+
+# Configuration files with sensitive data
+config/local.php
+config/production.php
+
+# Test files
+test_*.php
+*_test.php
+test_*.html
+*_test.html
+
+# Documentation drafts
+docs/draft/
+*.draft.md
+
+# Build files
+build/
+dist/

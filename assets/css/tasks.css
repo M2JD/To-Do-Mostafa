@@ -1,0 +1,1050 @@
+/* تنسيقات صفحة المهام */
+:root {
+    --primary-color: #667eea;
+    --secondary-color: #764ba2;
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --info-color: #17a2b8;
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    --border-radius: 10px;
+    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* شريط التنقل */
+.navbar {
+    box-shadow: var(--box-shadow);
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%) !important;
+    overflow: visible;
+    position: relative;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.navbar-nav .nav-link {
+    font-weight: 500;
+    transition: var(--transition);
+    border-radius: 5px;
+    margin: 0 2px;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white !important;
+}
+
+/* Modern Dropdown Menu */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+    border: none;
+    border-radius: 16px;
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.1),
+        0 8px 16px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    z-index: 9999;
+    min-width: 220px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    display: none;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 8px 0;
+    margin-top: 8px;
+}
+
+.dropdown-menu.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    animation: dropdownSlideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes dropdownSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Modern Navbar Nav in Collapse */
+.navbar-collapse .navbar-nav {
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.navbar-collapse .navbar-nav .nav-item {
+    width: 100%;
+    margin: 0;
+}
+
+.navbar-collapse .navbar-nav .nav-link {
+    padding: 12px 20px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    color: #2c3e50;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.navbar-collapse .navbar-nav .nav-link:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    border-color: transparent;
+}
+
+.navbar-collapse .navbar-nav .nav-link.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.navbar-collapse .navbar-nav .nav-link i {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+}
+
+/* Ripple effect for collapse nav links */
+.navbar-collapse .navbar-nav .nav-link::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.navbar-collapse .navbar-nav .nav-link:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Container overflow fix */
+.container-fluid {
+    overflow: visible;
+}
+
+/* Modern Navbar Collapse */
+.navbar-collapse {
+    overflow: visible;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 16px;
+    margin-top: 8px;
+    padding: 16px;
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.1),
+        0 8px 16px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateY(-10px);
+    opacity: 0;
+    visibility: hidden;
+}
+
+.navbar-collapse.show {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    animation: navbarCollapseSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes navbarCollapseSlideIn {
+    0% {
+        transform: translateY(-10px);
+        opacity: 0;
+        visibility: hidden;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+/* Main container overflow fix */
+.main-container {
+    overflow: visible;
+}
+
+/* Additional dropdown fixes */
+.dropdown-menu {
+    margin-top: 0;
+    border-top: none;
+}
+
+.dropdown-toggle {
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dropdown-toggle:hover {
+    transform: translateY(-1px);
+}
+
+.dropdown-toggle::after {
+    margin-left: 0.5em;
+    vertical-align: 0.255em;
+    content: "";
+    border-top: 0.3em solid;
+    border-right: 0.3em solid transparent;
+    border-bottom: 0;
+    border-left: 0.3em solid transparent;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dropdown-toggle[aria-expanded="true"]::after {
+    transform: rotate(180deg);
+    border-top-color: rgba(255, 255, 255, 0.8);
+}
+
+/* Force dropdown to show */
+.dropdown-menu.show {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Ensure dropdown is always on top */
+.dropdown-menu {
+    z-index: 9999 !important;
+}
+
+.dropdown-item {
+    z-index: 10000 !important;
+}
+
+.dropdown {
+    z-index: 9999 !important;
+}
+
+/* Force dropdown-menu to be above everything */
+ul.dropdown-menu {
+    z-index: 99999 !important;
+    position: absolute !important;
+}
+
+ul.dropdown-menu.show {
+    z-index: 99999 !important;
+    position: absolute !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Force all dropdown elements to be on top */
+.navbar-nav .dropdown-menu {
+    z-index: 99999 !important;
+    position: absolute !important;
+}
+
+.navbar-nav .dropdown-menu.show {
+    z-index: 99999 !important;
+    position: absolute !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Force dropdown to be above everything */
+.dropdown-menu,
+.dropdown-menu.show,
+ul.dropdown-menu,
+ul.dropdown-menu.show {
+    z-index: 99999 !important;
+    position: absolute !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Ultimate dropdown fix - above everything */
+* .dropdown-menu,
+* ul.dropdown-menu,
+.dropdown-menu,
+ul.dropdown-menu {
+    z-index: 999999 !important;
+    position: absolute !important;
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translateY(-10px) scale(0.95) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+* .dropdown-menu.show,
+* ul.dropdown-menu.show,
+.dropdown-menu.show,
+ul.dropdown-menu.show {
+    z-index: 999999 !important;
+    position: absolute !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translateY(0) scale(1) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Additional fixes for dropdown positioning */
+.dropdown-menu {
+    transform: translateY(0) !important;
+    transition: all 0.3s ease !important;
+}
+
+.dropdown-menu.show {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: block !important;
+}
+
+/* Modern dropdown enhancements */
+.dropdown-menu::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 20px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid rgba(255, 255, 255, 0.9);
+    filter: drop-shadow(0 -2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.dropdown-menu::after {
+    content: '';
+    position: absolute;
+    top: -7px;
+    left: 21px;
+    width: 0;
+    height: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-bottom: 7px solid #ffffff;
+}
+
+/* Modern Navbar Toggler */
+.navbar-toggler {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.navbar-toggler:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+    outline: none;
+}
+
+.navbar-toggler-icon {
+    background-image: none;
+    width: 24px;
+    height: 24px;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar-toggler-icon::before,
+.navbar-toggler-icon::after,
+.navbar-toggler-icon {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 2px;
+    background: white;
+    border-radius: 2px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar-toggler-icon::before {
+    top: 6px;
+    left: 0;
+}
+
+.navbar-toggler-icon::after {
+    bottom: 6px;
+    left: 0;
+}
+
+.navbar-toggler-icon {
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+}
+
+/* Animated hamburger menu */
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
+    background: transparent;
+}
+
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::before {
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::after {
+    bottom: 50%;
+    transform: translateY(50%) rotate(-45deg);
+}
+
+/* Ripple effect for toggler */
+.navbar-toggler::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.navbar-toggler:active::before {
+    width: 100px;
+    height: 100px;
+}
+
+.dropdown-item {
+    padding: 12px 20px;
+    color: #2c3e50;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 12px;
+    margin: 2px 8px;
+    position: relative;
+    font-weight: 500;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden;
+    z-index: 10000;
+}
+
+.dropdown-item:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.dropdown-item:active {
+    transform: translateX(2px) scale(0.98);
+}
+
+.dropdown-item i {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.dropdown-item::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.dropdown-item:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.dropdown-divider {
+    margin: 8px 16px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    position: relative;
+}
+
+.dropdown-divider::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 20px;
+    right: 20px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.1) 50%, transparent 100%);
+}
+
+/* بطاقة شريط الأدوات */
+.toolbar-card {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+/* بطاقة الفلاتر */
+.filters-card {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 20px;
+    margin-bottom: 20px;
+    position: sticky;
+    top: 20px;
+}
+
+.filters-card .card-title {
+    color: var(--dark-color);
+    font-weight: 600;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+}
+
+/* فلاتر الحالة */
+.status-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.status-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 15px;
+    background: var(--light-color);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    color: var(--dark-color);
+    text-decoration: none;
+    transition: var(--transition);
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.status-btn:hover {
+    background: white;
+    border-color: var(--primary-color);
+    transform: translateX(5px);
+}
+
+.status-btn.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.status-btn i {
+    margin-left: 8px;
+}
+
+.status-btn .badge {
+    background: rgba(255, 255, 255, 0.2);
+    color: inherit;
+}
+
+/* بطاقة المهام */
+.tasks-card {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    border: none;
+}
+
+.tasks-card .card-header {
+    background: white;
+    border-bottom: 1px solid #e9ecef;
+    border-radius: var(--border-radius) var(--border-radius) 0 0 !important;
+    padding: 20px;
+}
+
+.tasks-card .card-body {
+    padding: 20px;
+}
+
+/* خيارات العرض */
+.view-options {
+    display: flex;
+    gap: 5px;
+}
+
+.view-options .btn {
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.view-options .btn.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+/* حاوية المهام */
+.tasks-container {
+    min-height: 400px;
+}
+
+.tasks-container.list-view {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.tasks-container.grid-view {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* عنصر المهمة */
+.task-item {
+    display: flex;
+    background: var(--light-color);
+    border-radius: 12px;
+    padding: 20px;
+    transition: var(--transition);
+    border-left: 4px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.task-item:hover {
+    background: white;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.task-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--primary-color);
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.task-item:hover::before {
+    opacity: 1;
+}
+
+/* أولوية المهمة */
+.task-priority {
+    width: 4px;
+    height: 100%;
+    border-radius: 2px;
+    margin-left: 15px;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.task-priority.priority-high {
+    background: var(--danger-color);
+}
+
+.task-priority.priority-medium {
+    background: var(--warning-color);
+}
+
+.task-priority.priority-low {
+    background: var(--success-color);
+}
+
+/* محتوى المهمة */
+.task-content {
+    flex: 1;
+    padding-right: 10px;
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+
+.task-title {
+    font-weight: 600;
+    color: var(--dark-color);
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+
+.task-description {
+    color: #6c757d;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+.task-meta > span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.task-category .badge {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.task-priority-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.task-priority-badge.priority-high {
+    background: rgba(220, 53, 69, 0.1);
+    color: var(--danger-color);
+}
+
+.task-priority-badge.priority-medium {
+    background: rgba(255, 193, 7, 0.1);
+    color: var(--warning-color);
+}
+
+.task-priority-badge.priority-low {
+    background: rgba(40, 167, 69, 0.1);
+    color: var(--success-color);
+}
+
+.task-due {
+    color: var(--warning-color);
+    font-weight: 500;
+}
+
+.task-date {
+    color: #6c757d;
+}
+
+/* أزرار الإجراءات */
+.task-actions {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.task-actions .btn {
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: var(--transition);
+    font-size: 0.85rem;
+}
+
+.task-actions .btn:hover {
+    transform: scale(1.1);
+}
+
+/* إحصائيات سريعة */
+.stats-summary {
+    background: var(--light-color);
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.stats-summary h6 {
+    color: var(--dark-color);
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.stat-item:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.stat-value {
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+/* الحالة الفارغة */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #6c757d;
+}
+
+.empty-state i {
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.empty-state h5 {
+    margin-bottom: 10px;
+    color: var(--dark-color);
+}
+
+/* Toast Messages */
+.toast {
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.toast-header {
+    background: var(--light-color);
+    border-bottom: 1px solid #e9ecef;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+.toast-body {
+    padding: 15px;
+    font-size: 0.95rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .filters-card {
+        position: static;
+        margin-bottom: 20px;
+    }
+    
+    .tasks-container.grid-view {
+        grid-template-columns: 1fr;
+    }
+    
+    .task-item {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .task-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .task-actions {
+        align-self: flex-end;
+    }
+    
+    .task-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .status-filters {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    
+    .status-btn {
+        flex: 1;
+        min-width: 120px;
+    }
+}
+
+@media (max-width: 576px) {
+    .container-fluid {
+        padding: 10px;
+    }
+    
+    .toolbar-card,
+    .filters-card,
+    .tasks-card .card-header,
+    .tasks-card .card-body {
+        padding: 15px;
+    }
+    
+    .task-item {
+        padding: 15px;
+    }
+    
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+    
+    .view-options {
+        display: none;
+    }
+}
+
+/* Loading Animation */
+.loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid transparent;
+    border-top: 2px solid #ffffff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Custom Scrollbar */
+.tasks-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.tasks-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.tasks-container::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.tasks-container::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Animation Classes */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+.slide-up {
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Grid View Specific Styles */
+.tasks-container.grid-view .task-item {
+    flex-direction: column;
+    height: auto;
+}
+
+.tasks-container.grid-view .task-content {
+    padding-right: 0;
+    padding-bottom: 10px;
+}
+
+.tasks-container.grid-view .task-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.tasks-container.grid-view .task-actions {
+    align-self: flex-end;
+    margin-top: 10px;
+}
+
+.tasks-container.grid-view .task-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
